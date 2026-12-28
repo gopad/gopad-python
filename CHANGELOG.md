@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.1.4](https://github.com/gopad/gopad-python/compare/v3.1.3...v3.1.4) (2026-12-28)
+
+* automated release update [skip ci] ([f2952dd](https://github.com/gopad/gopad-python/commit/f2952dd4bf4cb65e2da083c27b16a22d90b6f6ac))
+* automated release update [skip ci] ([7f87938](https://github.com/gopad/gopad-python/commit/7f879385b129e53fe38d512351a07ab6cc9e1600))
+* automated release update [skip ci] ([a30267e](https://github.com/gopad/gopad-python/commit/a30267e2a658a6c1da1282e8867c1bc2f5a47af9))
+* automated release update [skip ci] ([6b60d81](https://github.com/gopad/gopad-python/commit/6b60d816f66687cf467258cdd513d9a1a51f1faa))
+* **locks:** lock file maintenance ([#251](https://github.com/gopad/gopad-python/issues/251)) ([4df6486](https://github.com/gopad/gopad-python/commit/4df64863b0f9e5aafd5de200bff35778bad32127))
+
+### Dependencies
+
+* **mise:** update dependency poetry to v2.5.3 ([#252](https://github.com/gopad/gopad-python/issues/252)) ([810c0ef](https://github.com/gopad/gopad-python/commit/810c0ef8908aa4a6c997e5a223c611b17fa890a9))
+* **mise:** update dependency poetry to v2.5.4 ([#258](https://github.com/gopad/gopad-python/issues/258)) ([a391b45](https://github.com/gopad/gopad-python/commit/a391b45e5f6db79d7dd1e2d561c1910b4560afdc))
+* **mise:** update dependency prek to v0.5.12 ([#250](https://github.com/gopad/gopad-python/issues/250)) ([ccbc07d](https://github.com/gopad/gopad-python/commit/ccbc07daa411cc64dcd7ee61a26cddd3430ba84e))
+* **mise:** update dependency python to v3.15.3 ([#253](https://github.com/gopad/gopad-python/issues/253)) ([337446d](https://github.com/gopad/gopad-python/commit/337446d02b2f4b9f6896afdd804eca64eb460976))
+* **patch:** update dependency types-python-dateutil to v2.9.0.20261223 ([#254](https://github.com/gopad/gopad-python/issues/254)) ([89a20a7](https://github.com/gopad/gopad-python/commit/89a20a7c568ec47a75e82c05d732b34d688b4b36))
+* **patch:** update dependency urllib3 to v2.8.1 ([#255](https://github.com/gopad/gopad-python/issues/255)) ([d99ef45](https://github.com/gopad/gopad-python/commit/d99ef45f952fd8c0b50a595124c1b01ca90e6a54))
+
 ## [3.1.3](https://github.com/gopad/gopad-python/compare/v3.1.2...v3.1.3) (2026-11-23)
 
 * **locks:** lock file maintenance ([#249](https://github.com/gopad/gopad-python/issues/249)) ([4562705](https://github.com/gopad/gopad-python/commit/4562705212ecec31dc34e4a11d96e89211097d10))
