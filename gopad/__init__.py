@@ -19,10 +19,13 @@ __version__ = "3.1.4"
 
 # Define package exports
 __all__ = [
+    "AdminApi",
     "AuthApi",
     "GroupApi",
     "ProfileApi",
+    "ServiceAccountApi",
     "UserApi",
+    "WorkspaceApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -32,38 +35,52 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
-    "AuthToken",
-    "AuthVerify",
+    "AccessToken",
+    "AccessTokenCreated",
+    "AuthConfig",
+    "AuthIssuer",
     "CreateGroupRequest",
+    "CreateProfileTokenRequest",
+    "CreateServiceAccountRequest",
     "CreateUserRequest",
+    "CreateWorkspaceDocumentRequest",
+    "DeadLetter",
     "DeleteGroupFromUserRequest",
     "DeleteUserFromGroupRequest",
+    "Document",
     "Group",
+    "ListDeadLetters200Response",
     "ListGroupUsers200Response",
     "ListGroups200Response",
-    "ListProviders200Response",
+    "ListProfileTokens200Response",
+    "ListServiceAccounts200Response",
     "ListUserGroups200Response",
     "ListUsers200Response",
-    "LoginAuthRequest",
+    "ListWorkspaceDocuments200Response",
+    "ListWorkspaces200Response",
     "Notification",
     "PermitGroupUserRequest",
     "PermitUserGroupRequest",
     "Profile",
-    "Provider",
-    "RedirectAuthRequest",
+    "ServiceAccount",
     "UpdateProfileRequest",
+    "UpdateServiceAccountRequest",
     "UpdateUserRequest",
     "User",
     "UserAuth",
     "UserGroup",
     "Validation",
+    "Workspace",
 ]
 
 # import apis into sdk package
+from gopad.api.admin_api import AdminApi as AdminApi
 from gopad.api.auth_api import AuthApi as AuthApi
 from gopad.api.group_api import GroupApi as GroupApi
 from gopad.api.profile_api import ProfileApi as ProfileApi
+from gopad.api.service_account_api import ServiceAccountApi as ServiceAccountApi
 from gopad.api.user_api import UserApi as UserApi
+from gopad.api.workspace_api import WorkspaceApi as WorkspaceApi
 
 # import ApiClient
 from gopad.api_response import ApiResponse as ApiResponse
@@ -77,29 +94,40 @@ from gopad.exceptions import ApiAttributeError as ApiAttributeError
 from gopad.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from gopad.models.auth_token import AuthToken as AuthToken
-from gopad.models.auth_verify import AuthVerify as AuthVerify
+from gopad.models.access_token import AccessToken as AccessToken
+from gopad.models.access_token_created import AccessTokenCreated as AccessTokenCreated
+from gopad.models.auth_config import AuthConfig as AuthConfig
+from gopad.models.auth_issuer import AuthIssuer as AuthIssuer
 from gopad.models.create_group_request import CreateGroupRequest as CreateGroupRequest
+from gopad.models.create_profile_token_request import CreateProfileTokenRequest as CreateProfileTokenRequest
+from gopad.models.create_service_account_request import CreateServiceAccountRequest as CreateServiceAccountRequest
 from gopad.models.create_user_request import CreateUserRequest as CreateUserRequest
+from gopad.models.create_workspace_document_request import CreateWorkspaceDocumentRequest as CreateWorkspaceDocumentRequest
+from gopad.models.dead_letter import DeadLetter as DeadLetter
 from gopad.models.delete_group_from_user_request import DeleteGroupFromUserRequest as DeleteGroupFromUserRequest
 from gopad.models.delete_user_from_group_request import DeleteUserFromGroupRequest as DeleteUserFromGroupRequest
+from gopad.models.document import Document as Document
 from gopad.models.group import Group as Group
+from gopad.models.list_dead_letters200_response import ListDeadLetters200Response as ListDeadLetters200Response
 from gopad.models.list_group_users200_response import ListGroupUsers200Response as ListGroupUsers200Response
 from gopad.models.list_groups200_response import ListGroups200Response as ListGroups200Response
-from gopad.models.list_providers200_response import ListProviders200Response as ListProviders200Response
+from gopad.models.list_profile_tokens200_response import ListProfileTokens200Response as ListProfileTokens200Response
+from gopad.models.list_service_accounts200_response import ListServiceAccounts200Response as ListServiceAccounts200Response
 from gopad.models.list_user_groups200_response import ListUserGroups200Response as ListUserGroups200Response
 from gopad.models.list_users200_response import ListUsers200Response as ListUsers200Response
-from gopad.models.login_auth_request import LoginAuthRequest as LoginAuthRequest
+from gopad.models.list_workspace_documents200_response import ListWorkspaceDocuments200Response as ListWorkspaceDocuments200Response
+from gopad.models.list_workspaces200_response import ListWorkspaces200Response as ListWorkspaces200Response
 from gopad.models.notification import Notification as Notification
 from gopad.models.permit_group_user_request import PermitGroupUserRequest as PermitGroupUserRequest
 from gopad.models.permit_user_group_request import PermitUserGroupRequest as PermitUserGroupRequest
 from gopad.models.profile import Profile as Profile
-from gopad.models.provider import Provider as Provider
-from gopad.models.redirect_auth_request import RedirectAuthRequest as RedirectAuthRequest
+from gopad.models.service_account import ServiceAccount as ServiceAccount
 from gopad.models.update_profile_request import UpdateProfileRequest as UpdateProfileRequest
+from gopad.models.update_service_account_request import UpdateServiceAccountRequest as UpdateServiceAccountRequest
 from gopad.models.update_user_request import UpdateUserRequest as UpdateUserRequest
 from gopad.models.user import User as User
 from gopad.models.user_auth import UserAuth as UserAuth
 from gopad.models.user_group import UserGroup as UserGroup
 from gopad.models.validation import Validation as Validation
+from gopad.models.workspace import Workspace as Workspace
 

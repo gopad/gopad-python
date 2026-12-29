@@ -6,7 +6,7 @@ Model to represent group
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** | A ULID | [optional] 
 **slug** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **created_at** | **datetime** |  | [optional] [readonly] 

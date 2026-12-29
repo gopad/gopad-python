@@ -19,8 +19,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, SecretStr, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from gopad.models.user_auth import UserAuth
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +30,7 @@ class User(BaseModel):
     """
     Model to represent user
     """ # noqa: E501
-    id: Optional[StrictStr] = None
+    id: Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]] = Field(default=None, description="A ULID")
     username: Optional[StrictStr] = None
     password: Optional[SecretStr] = None
     email: Optional[StrictStr] = None

@@ -330,7 +330,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -615,7 +614,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -887,7 +885,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1190,7 +1187,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1544,7 +1540,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1880,7 +1875,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -2186,7 +2180,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -2455,7 +2448,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -2758,7 +2750,6 @@ class UserApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]

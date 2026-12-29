@@ -18,18 +18,18 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, SecretStr, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
-class LoginAuthRequest(BaseModel):
+class UpdateServiceAccountRequest(BaseModel):
     """
-    LoginAuthRequest
+    UpdateServiceAccountRequest
     """ # noqa: E501
-    username: StrictStr
-    password: SecretStr
-    __properties: ClassVar[List[str]] = ["username", "password"]
+    fullname: Optional[StrictStr] = None
+    active: Optional[StrictBool] = None
+    __properties: ClassVar[List[str]] = ["fullname", "active"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -49,7 +49,7 @@ class LoginAuthRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of LoginAuthRequest from a JSON string"""
+        """Create an instance of UpdateServiceAccountRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,7 +74,7 @@ class LoginAuthRequest(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of LoginAuthRequest from a dict"""
+        """Create an instance of UpdateServiceAccountRequest from a dict"""
         if obj is None:
             return None
 
@@ -82,8 +82,8 @@ class LoginAuthRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "username": obj.get("username"),
-            "password": obj.get("password")
+            "fullname": obj.get("fullname"),
+            "active": obj.get("active")
         })
         return _obj
 
