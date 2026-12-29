@@ -116,7 +116,6 @@ AuthSettings = TypedDict(
     {
         "Header": APIKeyAuthSetting,
         "Bearer": BearerAuthSetting,
-        "Basic": BasicAuthSetting,
     },
     total=False,
 )
@@ -189,22 +188,6 @@ conf = gopad.Configuration(
 
     The following cookie will be added to the HTTP request:
        Cookie: JSESSIONID abc123
-
-    HTTP Basic Authentication Example.
-    Given the following security scheme in the OpenAPI specification:
-      components:
-        securitySchemes:
-          http_basic_auth:
-            type: http
-            scheme: basic
-
-    Configure API client with HTTP basic authentication:
-
-conf = gopad.Configuration(
-    username='the-user',
-    password='the-password',
-)
-
     """
 
     _default: ClassVar[Optional[Self]] = None
@@ -549,13 +532,6 @@ conf = gopad.Configuration(
                 'in': 'header',
                 'key': 'Authorization',
                 'value': 'Bearer ' + self.access_token
-            }
-        if self.username is not None and self.password is not None:
-            auth['Basic'] = {
-                'type': 'basic',
-                'in': 'header',
-                'key': 'Authorization',
-                'value': self.get_basic_auth_token()
             }
         return auth
 

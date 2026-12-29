@@ -18,19 +18,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, StrictInt
+from typing import Any, ClassVar, Dict, List
+from gopad.models.workspace import Workspace
 from typing import Optional, Set
 from typing_extensions import Self
 
-class AuthToken(BaseModel):
+class ListWorkspaces200Response(BaseModel):
     """
-    AuthToken
+    ListWorkspaces200Response
     """ # noqa: E501
-    token: StrictStr
-    expires_at: Optional[datetime] = None
-    __properties: ClassVar[List[str]] = ["token", "expires_at"]
+    total: StrictInt
+    limit: StrictInt
+    offset: StrictInt
+    workspaces: List[Workspace]
+    __properties: ClassVar[List[str]] = ["total", "limit", "offset", "workspaces"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -50,7 +52,7 @@ class AuthToken(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AuthToken from a JSON string"""
+        """Create an instance of ListWorkspaces200Response from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -62,12 +64,8 @@ class AuthToken(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
-            "token",
-            "expires_at",
         ])
 
         _dict = self.model_dump(
@@ -75,16 +73,18 @@ class AuthToken(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if expires_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.expires_at is None and "expires_at" in self.model_fields_set:
-            _dict['expires_at'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of each item in workspaces (list)
+        _items = []
+        if self.workspaces:
+            for _item_workspaces in self.workspaces:
+                if _item_workspaces:
+                    _items.append(_item_workspaces.to_dict())
+            _dict['workspaces'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AuthToken from a dict"""
+        """Create an instance of ListWorkspaces200Response from a dict"""
         if obj is None:
             return None
 
@@ -92,8 +92,10 @@ class AuthToken(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "token": obj.get("token"),
-            "expires_at": obj.get("expires_at")
+            "total": obj.get("total"),
+            "limit": obj.get("limit"),
+            "offset": obj.get("offset"),
+            "workspaces": [Workspace.from_dict(_item) for _item in obj["workspaces"]] if obj.get("workspaces") is not None else None
         })
         return _obj
 

@@ -18,17 +18,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictInt
 from typing import Any, ClassVar, Dict, List
+from gopad.models.dead_letter import DeadLetter
 from typing import Optional, Set
 from typing_extensions import Self
 
-class RedirectAuthRequest(BaseModel):
+class ListDeadLetters200Response(BaseModel):
     """
-    RedirectAuthRequest
+    ListDeadLetters200Response
     """ # noqa: E501
-    token: StrictStr
-    __properties: ClassVar[List[str]] = ["token"]
+    total: StrictInt
+    limit: StrictInt
+    offset: StrictInt
+    dead_letters: List[DeadLetter]
+    __properties: ClassVar[List[str]] = ["total", "limit", "offset", "dead_letters"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -48,7 +52,7 @@ class RedirectAuthRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of RedirectAuthRequest from a JSON string"""
+        """Create an instance of ListDeadLetters200Response from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -69,11 +73,18 @@ class RedirectAuthRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in dead_letters (list)
+        _items = []
+        if self.dead_letters:
+            for _item_dead_letters in self.dead_letters:
+                if _item_dead_letters:
+                    _items.append(_item_dead_letters.to_dict())
+            _dict['dead_letters'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of RedirectAuthRequest from a dict"""
+        """Create an instance of ListDeadLetters200Response from a dict"""
         if obj is None:
             return None
 
@@ -81,7 +92,10 @@ class RedirectAuthRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "token": obj.get("token")
+            "total": obj.get("total"),
+            "limit": obj.get("limit"),
+            "offset": obj.get("offset"),
+            "dead_letters": [DeadLetter.from_dict(_item) for _item in obj["dead_letters"]] if obj.get("dead_letters") is not None else None
         })
         return _obj
 

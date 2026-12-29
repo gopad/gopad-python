@@ -6,7 +6,7 @@ Model to represent user
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** | A ULID | [optional] 
 **username** | **str** |  | [optional] 
 **password** | **str** |  | [optional] 
 **email** | **str** |  | [optional] 
